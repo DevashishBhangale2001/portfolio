@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Devashish Bhangale portfolio</title>
+<meta name="claude:search" content="A one-page work portfolio for Devashish Bhangale, who does data entry, Excel reporting and data analysis. It opens on a working sales and stock dashboard with sample data: click a month or pick a customer to filter it. Below are links to data projects on GitHub, the spreadsheet formulas behind the dashboard, services, tools and education. Pale ice blue with dark ink bars and pink for unpaid money. Also a resume site or work sample.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f5fa);--soft:light-dark(#355563,#a5c4d0);--line:light-dark(#a9cddb,#23495a);--bar:light-dark(#06222e,#8fd0e6);--on:light-dark(#fff,#06222e);--paper:light-dark(#fff,#0b2f3e);--hot:light-dark(#d30f5c,#ff6fa3);--fill:#ff2e7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+p{margin:0;max-width:66ch}ul{list-style:none;margin:0;padding:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.paper{background:var(--paper)}.soft{color:var(--soft)}
+.who{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.who div{flex:1 1 280px}
+.pic{flex:none;width:112px;height:112px;border-radius:50%;overflow:hidden}.pic img{width:100%;display:block;transform:scale(1.07)}
+.who p{font-size:18px;margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top p{margin-top:6px}
+label{display:block;font-size:14px;color:var(--soft)}
+select,.all{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}
+.ctl{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.all{cursor:pointer}
+:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+.dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1vw,12px);height:clamp(260px,34vw,380px)}
+.bars button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:end;height:100%}
+.bars i{display:flex;flex-direction:column;background:var(--bar);width:100%;min-height:2px}.bars i b{background:var(--fill);display:block}
+.bars .v{font-size:13px;margin-bottom:4px;font-variant-numeric:tabular-nums}.bars .m{font-size:14px;padding-top:6px}
+.bars button[aria-pressed=false].dim i{opacity:.32}.bars button[aria-pressed=true] .m{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;align-content:start}.figs .num{font-size:clamp(26px,3.2vw,38px);display:block}
+.figs span{font-size:14px;color:var(--soft)}.pend{color:var(--hot)}h3 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--fill)}
+.key{font-size:14px;margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:36px}
+.two h3{margin-bottom:12px}
+.rank li{margin-bottom:12px}.row{display:flex;justify-content:space-between;gap:12px;font-size:15px}.row b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.trk{height:10px;background:var(--bg);margin-top:4px}.trk i{display:block;height:100%;background:var(--bar)}
+.list li{border-top:1px solid var(--line);padding:10px 0}.list small{color:var(--soft);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,3vw,44px);margin-top:22px}.three p{margin-top:6px}
+code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;display:block;margin-top:8px}
+@media(max-width:760px){.dash,.two,.three{grid-template-columns:minmax(0,1fr)}.bars{height:250px}}
+@media(max-width:420px){.bars .v{font-size:13px;letter-spacing:-.03em}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in who">
+  <span class="pic"><img src="photo.jpg" alt="Devashish Bhangale" width="112" height="112"></span>
+  <div><h1>Devashish Bhangale</h1><p>Data entry, Excel reporting and data analysis. Looking for part-time remote work.</p></div>
+</div></header>
+
+<main>
+<section class="band paper"><div class="in">
+  <div class="top">
+    <div><h2>Sales and stock dashboard</h2><p class="soft">A sample for a small electrical shop. The data is made up and this is not a client project. Click a month to filter.</p></div>
+    <div class="ctl"><div><label for="cust">Customer</label><select id="cust"></select></div><button class="all" id="reset" type="button">Show all</button></div>
+  </div>
+  <div class="dash">
+    <div><div class="bars" id="bars"></div><p class="key soft">Bar height is sales for the month. The <span class="pend">pink part</span> is not paid yet.</p></div>
+    <div class="figs" id="figs" aria-live="polite"></div>
+  </div>
+  <div class="two">
+    <div><h3>Best-selling items</h3><ul class="rank" id="rank"></ul></div>
+    <div><h3>Bills still to collect</h3><ul class="list" id="due"></ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Data projects on GitHub</h2>
+  <div class="three">
+    <div><h3><a href="https://github.com/DevashishBhangale2001/Comprehensive-Data-Driven-Solutions-for-Brazilian-Ecommerce-">Brazilian e-commerce analysis</a></h3><p>Python notebooks on the public Olist store data, covering customer segments (RFM), sales forecasting, review sentiment and a KPI dashboard.</p></div>
+    <div><h3><a href="https://github.com/DevashishBhangale2001/Real-Time-Accident-Severity-Prediction">Accident severity prediction</a></h3><p>A Python model that predicts injury severity from City of Chicago crash records, with data streamed through Kafka on AWS.</p></div>
+    <div><h3><a href="https://github.com/DevashishBhangale2001/EDA">Exploratory data analysis</a></h3><p>A notebook from my Big Data Analytics diploma at C-DAC.</p></div>
+  </div>
+</div></section>
+
+<section class="band paper"><div class="in">
+  <h2>Three items need a reorder</h2>
+  <p class="soft" style="margin-top:8px">This is also from the sample shop. Stock in hand has fallen to the reorder level or below it over the six months.</p>
+  <ul class="three" id="low"></ul>
+</div></section>
+
+<section class="band paper"><div class="in">
+  <h2>How the spreadsheet version works</h2>
+  <div class="three">
+    <div><h3>Units sold of each item</h3><code>=SUMIFS(Sales!E:E, Sales!D:D, A2)</code><p class="soft">Adds the quantity from every sale of that item.</p></div>
+    <div><h3>Stock in hand</h3><code>=E2+F2-G2</code><p class="soft">Opening stock plus purchases, minus units sold.</p></div>
+    <div><h3>Reorder alert</h3><code>=IF(B2&lt;=D2, "Reorder", "OK")</code><p class="soft">Flags the item once stock reaches its limit.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What I can help with</h2>
+  <div class="three">
+    <div><h3>Data entry and clean-up</h3><p>Typing in records, removing duplicates, and fixing dates, names and formats.</p></div>
+    <div><h3>Trackers</h3><p>Sales, stock and payment sheets that calculate their own totals and alerts.</p></div>
+    <div><h3>Monthly reports</h3><p>A short report with charts that shows what changed and what needs action.</p></div>
+  </div>
+  <div class="two">
+    <div><h3>Tools</h3><p>MS-Excel, Power BI, Python and BigQuery</p></div>
+    <div><h3>Education</h3><ul class="list">
+      <li>Post Graduate Diploma in Big Data Analytics (PG-DBDA)<br><small>C-DAC, 2024</small></li>
+      <li>B.Tech, Mechanical Engineering<br><small>Lokmanya Tilak College of Engineering, 2020 to 2023, CGPA 7.74/10</small></li></ul></div>
+  </div>
+  <p style="margin-top:32px">To contact me, please message me on the site where you found this link.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i), inr=n=>'₹'+n.toLocaleString('en-IN');
+const C=['Walk-in customer','Site contractor A','Site contractor B','Local electrician','Housing society'];
+const I=[['LED bulb 9W',95,200,40],['LED tube light 20W',240,50,10],['Ceiling fan 1200mm',1750,15,4],['Copper wire 1.5 sqmm (coil)',1650,23,5],['Modular switch 6A',55,250,60],['Socket 16A',140,80,20],['MCB 32A single pole',210,30,8],['Extension board 4 way',320,35,8]];
+const M=['Jul','Aug','Sep','Oct','Nov','Dec'];
+// month, day, customer, item, quantity, unpaid amount
+const S=[[0,3,0,0,12,0],[0,8,1,3,2,0],[0,12,3,4,30,0],[0,17,0,2,1,0],[0,22,4,1,8,0],[0,28,2,6,6,0],[1,2,3,5,10,0],[1,7,1,3,3,0],[1,13,0,7,2,0],[1,18,4,2,2,0],[1,23,0,0,10,0],[1,29,2,4,40,0],[2,4,0,1,4,0],[2,9,1,3,2,0],[2,14,3,6,8,0],[2,19,0,0,20,0],[2,24,2,5,12,0],[2,29,4,7,5,800],[3,3,0,0,36,0],[3,8,4,1,15,0],[3,14,1,3,4,0],[3,20,3,4,50,0],[3,26,0,7,6,0],[3,31,2,2,2,1750],[4,3,0,0,40,0],[4,6,0,7,8,0],[4,12,4,1,12,0],[4,18,1,3,3,0],[4,23,3,5,15,0],[4,28,2,6,10,2100],[5,2,0,0,15,0],[5,7,1,3,5,4250],[5,12,3,4,35,0],[5,17,4,2,3,0],[5,22,0,1,6,0],[5,27,2,5,14,1960]]
+ .map(([m,d,c,i,q,u],k)=>({m,d,c,i,q,u,no:1001+k,a:q*I[i][1]}));
+const sum=(r,k)=>r.reduce((t,x)=>t+x[k],0);
+let st={m:null,c:null};
+$('cust').innerHTML='<option value="">All customers</option>'+C.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('bars').innerHTML=M.map((n,i)=>`<button type="button" data-m="${i}"><span class="v"></span><i><b></b></i><span class="m">${n}</span></button>`).join('');
+const draw=()=>{
+  const byC=S.filter(x=>st.c===null||x.c===st.c), r=byC.filter(x=>st.m===null||x.m===st.m);
+  const t=M.map((_,m)=>byC.filter(x=>x.m===m)), top=Math.max(1,...t.map(x=>sum(x,'a')));
+  [...$('bars').children].forEach((b,m)=>{const a=sum(t[m],'a'),u=sum(t[m],'u');
+    b.querySelector('.v').textContent=inr(a);b.querySelector('i').style.height=a/top*82+'%';b.querySelector('b').style.height=(a?u/a*100:0)+'%';
+    b.setAttribute('aria-pressed',st.m===m);b.classList.toggle('dim',st.m!==null);b.setAttribute('aria-label',`${M[m]} 2026: sales ${inr(a)}, unpaid ${inr(u)}`)});
+  const a=sum(r,'a'),u=sum(r,'u');
+  $('figs').innerHTML=[['Sales',inr(a)],['Received',inr(a-u)],['Still to collect',inr(u),'pend'],['Bills',r.length]].map(([l,v,c])=>`<div><b class="num ${c||''}">${v}</b><span>${l}</span></div>`).join('')
+    +`<p class="soft" style="grid-column:1/-1">${st.m===null?'July to December 2026':M[st.m]+' 2026'}, ${st.c===null?'all customers':C[st.c]}</p>`;
+  const it=I.map((x,i)=>[x[0],sum(r.filter(s=>s.i===i),'a')]).filter(x=>x[1]).sort((p,q)=>q[1]-p[1]).slice(0,5);
+  $('rank').innerHTML=it.map(([n,v])=>`<li><div class="row"><span>${n}</span><b>${inr(v)}</b></div><div class="trk"><i style="width:${v/it[0][1]*100}%"></i></div></li>`).join('')||'<li class="soft">No sales in this view.</li>';
+  $('due').innerHTML=r.filter(x=>x.u).sort((p,q)=>q.u-p.u).map(x=>`<li><div class="row"><span>${C[x.c]}</span><b class="pend">${inr(x.u)}</b></div><small>Bill ${x.no}, ${x.d} ${M[x.m]}, total ${inr(x.a)}</small></li>`).join('')||'<li class="soft">Everything in this view is paid.</li>';
+  $('cust').value=st.c===null?'':st.c;
+};
+$('low').innerHTML=I.map((x,i)=>[x[0],x[2]-sum(S.filter(s=>s.i===i),'q'),x[3]]).filter(x=>x[1]<=x[2]).map(([n,h,l])=>`<li><b class="num" style="font-size:40px">${h} left</b><h3 style="margin-top:6px">${n}</h3><span class="soft">Reorder at ${l}</span></li>`).join('');
+$('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const m=+b.dataset.m;st.m=st.m===m?null:m;draw()}});
+$('cust').addEventListener('change',e=>{st.c=e.target.value===''?null:+e.target.value;draw()});
+$('reset').addEventListener('click',()=>{st={m:null,c:null};draw()});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&'m' in d)st={m:d.m??null,c:d.c??null};draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
