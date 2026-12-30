@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Devashish Bhangale portfolio</title>
-<meta name="claude:search" content="A one-page work portfolio for Devashish Bhangale, who does data analysis and Excel reporting. It opens on a working sales and stock dashboard with sample data: click a month or pick a customer to filter it. Below are links to data projects on GitHub, the spreadsheet formulas behind the dashboard, services, tools and education. Pale ice blue with dark ink bars and pink for unpaid money. Also a resume site or work sample.">
+<meta name="claude:search" content="A one-page work portfolio for Devashish Bhangale, who does data analysis with Python and Excel. It opens on three projects: a Streamlit app for online store data, live accident severity prediction with Kafka on AWS, and a Django REST API. Below is a working sales and stock dashboard with sample data that filters by month and customer, then services, tools and education. Pale ice blue with dark ink bars and pink for unpaid money. Also a resume site or work sample.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap">
 <style>
@@ -40,7 +40,12 @@ select,.all{font:inherit;color:var(--ink);background:var(--bg);border:1px solid 
 .trk{height:10px;background:var(--bg);margin-top:4px}.trk i{display:block;height:100%;background:var(--bar)}
 .list li{border-top:1px solid var(--line);padding:10px 0}.list small{color:var(--soft);font-size:14px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,3vw,44px);margin-top:22px}.three p{margin-top:6px}
+.lead{font-size:18px;margin-top:12px}.note{margin-top:28px;font-size:15px}.note a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--fill)}.big{font-size:clamp(48px,6vw,72px);display:block;margin-bottom:8px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(18px,2.4vw,36px);margin:30px 0 0;padding:0}.four>*{border-top:3px solid var(--bar);padding-top:12px}.four p{margin-top:6px}
+.steps{list-style:none;counter-reset:s}.steps li{counter-increment:s}.steps h3::before{content:counter(s) ". "}
 code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;display:block;margin-top:8px}
+@media(max-width:1000px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.four{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.dash,.two,.three{grid-template-columns:minmax(0,1fr)}.bars{height:250px}}
 @media(max-width:420px){.bars .v{font-size:13px;letter-spacing:-.03em}}
 </style>
@@ -48,13 +53,46 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;displa
 <body>
 <header class="band"><div class="in who">
   <span class="pic"><img src="photo.jpg" alt="Devashish Bhangale" width="112" height="112"></span>
-  <div><h1>Devashish Bhangale</h1><p>Data analysis and Excel reporting. Looking for part-time remote work.</p></div>
+  <div><h1>Devashish Bhangale</h1><p>Data analysis with Python and Excel. Looking for part-time remote work.</p></div>
 </div></header>
 
 <main>
 <section class="band paper"><div class="in">
+  <h2>Online store analysis app</h2>
+  <p class="lead">This C-DAC final project uses about 100,000 real orders from Olist, a marketplace in Brazil. The app puts four tools in one place, so a shop manager can use the results without reading code.</p>
+  <div class="four">
+    <div><h3>Customers at risk</h3><p>Predicts who has stopped buying, sorts customers into three groups and makes a PDF report with advice for each group.</p></div>
+    <div><h3>Review mood</h3><p>Reads a customer review and says whether it is positive or negative. The reviews were translated from Portuguese first.</p></div>
+    <div><h3>Product suggestions</h3><p>Lists five products for a customer, based on the ratings that customers gave.</p></div>
+    <div><h3>Sales forecast</h3><p>Projects sales for 1 to 24 months, shows the likely range and saves the figures as a CSV file.</p></div>
+  </div>
+  <div class="two">
+    <div><b class="num big">84%</b><p>of 7,630 test records were labelled correctly by the customer risk model, a decision tree. XGBoost scored 82% on a test of the same size.</p></div>
+    <div><h3>How it was built</h3><p>Eight data tables were cleaned and joined with PySpark on Databricks. The models use scikit-learn, Surprise and Prophet, and the app runs on Streamlit.</p></div>
+  </div>
+  <p class="soft note"><a href="https://github.com/DevashishBhangale2001/Comprehensive-Data-Driven-Solutions-for-Brazilian-Ecommerce-">See the code on GitHub</a>. The forecasting notebook builds on a <a href="https://github.com/kulwinderkk/Sales-forecast-for-Brazilian-ecommerce-startup-olist">public project by kulwinderkk</a>, and part of the review text cleaning comes from a Kaggle notebook by Thiago Panini.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Live accident severity prediction</h2>
+  <p class="lead">This system replays past crash records from the City of Chicago as a live stream and predicts how serious the injuries are. The aim is to help emergency teams decide where to go first.</p>
+  <ol class="four steps">
+    <li><h3>Send</h3><p>A Python script reads crash records from Amazon S3 and sends them one by one.</p></li>
+    <li><h3>Stream</h3><p>Apache Kafka, running on an EC2 server, passes the records along.</p></li>
+    <li><h3>Predict</h3><p>An XGBoost model uses 20 details of each crash to choose one of five injury levels.</p></li>
+    <li><h3>Save</h3><p>Each prediction goes back to S3. There is a Python reader and a Spark Streaming one.</p></li>
+  </ol>
+  <p class="soft note"><a href="https://github.com/DevashishBhangale2001/Real-Time-Accident-Severity-Prediction">See the code on GitHub</a></p>
+</div></section>
+
+<section class="band"><div class="in" style="border-top:1px solid var(--line);padding-top:clamp(28px,4vw,56px);margin-top:calc(-1*clamp(28px,4vw,56px))">
+  <h2>Client and project API</h2>
+  <p class="lead">A backend service for a company that tracks its clients and their projects. Users log in, add clients, assign projects to several people and list their own projects. It is built with Django REST Framework and MySQL.</p>
+</div></section>
+
+<section class="band paper"><div class="in">
   <div class="top">
-    <div><h2>Sales and stock dashboard</h2><p class="soft">A sample for a small electrical shop. The data is made up and this is not a client project. Click a month to filter.</p></div>
+    <div><h2>Sales and stock dashboard for a small shop</h2><p class="soft">A sample I use to show Excel reporting. The data is made up and this is not a client project. Click a month to filter.</p></div>
     <div class="ctl"><div><label for="cust">Customer</label><select id="cust"></select></div><button class="all" id="reset" type="button">Show all</button></div>
   </div>
   <div class="dash">
@@ -67,12 +105,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;displa
   </div>
 </div></section>
 
-<section class="band"><div class="in">
-  <h2>Data projects on GitHub</h2>
-  <div class="two" style="margin-top:22px">
-    <div><h3><a href="https://github.com/DevashishBhangale2001/Comprehensive-Data-Driven-Solutions-for-Brazilian-Ecommerce-">Brazilian e-commerce analysis</a></h3><p>A Python project on the public Olist store data, covering customer segments (RFM), sales forecasting and a KPI dashboard.</p></div>
-    <div><h3><a href="https://github.com/DevashishBhangale2001/Real-Time-Accident-Severity-Prediction">Accident severity prediction</a></h3><p>A Python model that predicts injury severity from City of Chicago crash records, with data streamed through Kafka on AWS.</p></div>  </div>
-</div></section>
+
 
 <section class="band paper"><div class="in">
   <h2>Three items need a reorder</h2>
@@ -97,7 +130,7 @@ code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;displa
     <div><h3>Monthly reports</h3><p>A short report with charts that shows what changed and what needs action.</p></div>
   </div>
   <div class="two">
-    <div><h3>Tools</h3><p>MS-Excel, Power BI, Python and BigQuery</p></div>
+    <div><h3>Tools</h3><ul class="list"><li>Python<br><small>pandas, scikit-learn, XGBoost, Prophet, Streamlit</small></li><li>Reports<br><small>MS-Excel, Power BI</small></li><li>Data and cloud<br><small>PySpark, Databricks, Kafka, AWS, BigQuery, MySQL</small></li></ul></div>
     <div><h3>Education</h3><ul class="list">
       <li>Post Graduate Diploma in Big Data Analytics (PG-DBDA)<br><small>C-DAC, 2024</small></li>
       <li>B.Tech, Mechanical Engineering<br><small>Lokmanya Tilak College of Engineering, 2020 to 2023, CGPA 7.74/10</small></li></ul></div>
